@@ -1,0 +1,72 @@
+@startuml
+title Университетская информационная система — предметная область
+skinparam classAttributeIconSize 0
+hide empty members
+class University {
+  ~faculties : List<Faculty>
+  ~staff : List<Employee>
+  ~courses : List<Course>
+  ~projects : List<Project>
+  +numberOfEmployees() : int
+  +register(employee : Employee) : void
+  +addFaculty(faculty : Faculty) : void
+  +addCourse(course : Course) : void
+  +recordHours(person : ResearchAssociate, project : Project, hours : int) : void
+  +assignCourse(person : ResearchAssociate, course : Course) : void
+}
+abstract class Employee {
+  +ssNo : int
+  +name : String
+  +email : String
+}
+class AdministrativeEmployee {
+}
+class Faculty {
+  +name : String
+  +dean : Employee
+  ~institutes : List<Institute>
+}
+class Institute {
+  +name : String
+  +address : String
+}
+class ResearchAssociate {
+  +fieldOfStudy : String
+  ~institutes : List<Institute>
+  ~work : List<Participation>
+  +setHours(project : Project, hours : int) : void
+  +totalHours() : int
+}
+class Participation {
+  +project : Project
+  +hours : int
+}
+class Project {
+  +name : String
+  +start : LocalDate
+  +end : LocalDate
+}
+class Lecturer {
+  ~courses : List<Course>
+  +teach(course : Course) : void
+  +weeklyHours() : double
+}
+class Course {
+  +id : int
+  +name : String
+  +weeklyDuration : double
+}
+University "1" *-- "1..*" Faculty
+Faculty "1" *-- "1..*" Institute
+University "1" o-- "1..*" Employee
+Employee "1" -- "0..1" Faculty : декан
+Employee <|-- AdministrativeEmployee
+Employee <|-- ResearchAssociate
+ResearchAssociate <|-- Lecturer
+Institute "1..*" o-- "1..*" ResearchAssociate
+ResearchAssociate "1" *-- "0..*" Participation
+Participation "1..*" -- "1" Project
+Lecturer "1..*" -- "1..*" Course
+University "1" -- "*" Project
+University "1" -- "*" Course
+@enduml
