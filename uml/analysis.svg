@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="730" viewBox="0 0 1160 730" role="img" aria-labelledby="title">
+  <title id="title">Текстовый анализ. Университетская информационная система</title>
+  <style>
+    text {font: 20px 'Segoe UI',Arial,sans-serif;fill:#20354b}
+    .title {font-size:30px;font-weight:bold}
+    .class {fill:#b32036;font-weight:bold}
+    .field {fill:#087049;font-weight:bold}
+    .note {font-size:17px;fill:#47596a}
+    .sub {font-weight:bold;font-size:23px}
+  </style>
+  <rect width="1160" height="730" fill="white"/>
+  <text x="42" y="58" class="title">Университетская информационная система</text>
+  <text x="42" y="103" class="class">Классы</text>
+  <text x="172" y="103" class="field">Атрибуты</text>
+  <text x="330" y="103">Связи и роли</text>
+  <path d="M42 128 H1118 M42 502 H1118" stroke="#bacbd5"/>
+  <text x="42" y="172"><tspan class="class">Университет</tspan> состоит из <tspan class="class">факультетов</tspan>. Каждый факультет объединяет несколько <tspan class="class">кафедр</tspan>.</text>
+  <text x="42" y="207">У факультета и кафедры есть <tspan class="field">название</tspan>. Для кафедры указывают <tspan class="field">адрес</tspan>.</text>
+  <text x="42" y="242">Факультетом руководит декан. Эту роль выполняет один из <tspan class="class">сотрудников</tspan> университета.</text>
+  <text x="42" y="292">У сотрудника есть <tspan class="field">социальный код</tspan>, <tspan class="field">имя</tspan> и <tspan class="field">электронная почта</tspan>. Численность штата вычисляется.</text>
+  <text x="42" y="327">В штате различают <tspan class="class">административных</tspan> и <tspan class="class">научных сотрудников</tspan>. У научного сотрудника есть</text>
+  <text x="42" y="362"><tspan class="field">область исследований</tspan> и хотя бы одна кафедра. Для <tspan class="class">проекта</tspan> заданы <tspan class="field">название</tspan> и <tspan class="field">даты начала и конца</tspan>.</text>
+  <text x="42" y="397">При <tspan class="class">участии</tspan> в проекте каждому сотруднику записывают <tspan class="field">число часов</tspan>.</text>
+  <text x="42" y="447"><tspan class="class">Преподаватель</tspan> — научный сотрудник, который ведёт <tspan class="class">курсы</tspan>. У курса есть <tspan class="field">уникальный номер</tspan>,</text>
+  <text x="42" y="482"><tspan class="field">название</tspan> и <tspan class="field">количество часов в неделю</tspan>.</text>
+  <text x="42" y="551" class="sub">От описания к прецедентам</text>
+  <text x="42" y="593">Декан просматривает структуру университета (UC1) и нагрузку сотрудника (UC2).</text>
+  <text x="42" y="628">Он записывает часы участия в проекте (UC3) и назначает курс преподавателю (UC4).</text>
+  <text x="42" y="685" class="note">Часы проекта относятся к паре «сотрудник — проект». Недельная нагрузка определяется курсами.</text>
+</svg>
