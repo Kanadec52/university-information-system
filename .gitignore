@@ -1,0 +1,8 @@
+/build/
+/out/
+*.class
+*.vpp.bak*
+*.vpp.lck
+.idea/
+*.iml
+__pycache__/
