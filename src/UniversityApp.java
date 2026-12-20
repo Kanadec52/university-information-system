@@ -12,6 +12,9 @@ public class UniversityApp {
     private final University university;
     private final List<ResearchAssociate> people;
     final JPanel root = new JPanel(new BorderLayout());
+    final JTabbedPane tabs = new JTabbedPane();
+    Workspace office;
+    Workspace academic;
     final JList<String> staff = new JList<>();
     final JComboBox<String> project = new JComboBox<>();
     final JComboBox<String> course = new JComboBox<>();
@@ -27,13 +30,21 @@ public class UniversityApp {
         this.university = university;
         people = university.staff.stream().filter(ResearchAssociate.class::isInstance)
                 .map(ResearchAssociate.class::cast).toList();
-        root.setPreferredSize(new Dimension(1080, 690));
+        root.setPreferredSize(new Dimension(1130, 760));
+        tabs.setFont(new Font("Dialog", Font.BOLD, 15));
+        root.add(tabs);
+        JPanel workload = new JPanel(new BorderLayout());
         JPanel header = panel(INK, 20, 28);
         header.add(label("Университетская информационная система", 24, Color.WHITE, true));
         header.add(label("Сотрудников: " + university.numberOfEmployees(), 16, Color.WHITE, false), BorderLayout.EAST);
-        root.add(header, BorderLayout.NORTH);
-        root.add(directory(), BorderLayout.WEST);
-        root.add(details());
+        workload.add(header, BorderLayout.NORTH);
+        workload.add(directory(), BorderLayout.WEST);
+        workload.add(details());
+        tabs.addTab("  Нагрузка  ", workload);
+        office = new Workspace(university, () -> reload(1), true);
+        academic = new Workspace(university, () -> reload(2), false);
+        tabs.addTab("  Отдел кадров  ", office.page);
+        tabs.addTab("  Проекты и курсы  ", academic.page);
         staff.addListSelectionListener(event -> {
             if (!event.getValueIsAdjusting()) {
                 status.setText(" ");
@@ -46,12 +57,29 @@ public class UniversityApp {
         staff.setSelectedIndex(0);
     }
 
+    private void reload(int tab) {
+        Workspace previous = tab == 1 ? office : academic;
+        int index = previous.actions.getSelectedIndex();
+        UniversityApp next = new UniversityApp(university);
+        next.staff.setSelectedIndex(staff.getSelectedIndex());
+        next.tabs.setSelectedIndex(tab);
+        Workspace updated = tab == 1 ? next.office : next.academic;
+        updated.actions.setSelectedIndex(index);
+        updated.notice.setForeground(TEAL);
+        updated.notice.setText("Сохранено · " + previous.actions.getSelectedValue());
+        Container host = tabs.getParent();
+        host.remove(tabs);
+        host.add(next.tabs);
+        host.revalidate();
+        host.repaint();
+    }
+
     private JPanel directory() {
         Color pale = new Color(236, 242, 247);
         JPanel left = panel(pale, 24, 24);
         left.setPreferredSize(new Dimension(325, 0));
         left.add(label("Научный состав", 19, INK, true), BorderLayout.NORTH);
-        staff.setListData(people.stream().map(p -> "   " + p.name).toArray(String[]::new));
+        staff.setListData(people.stream().map(p -> "  " + p.ssNo + "  " + p.name).toArray(String[]::new));
         staff.setFont(new Font("Dialog", Font.PLAIN, 16));
         staff.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         staff.setFixedCellHeight(42);
@@ -59,7 +87,7 @@ public class UniversityApp {
         staff.setForeground(INK);
         staff.setSelectionBackground(TEAL);
         staff.setSelectionForeground(Color.WHITE);
-        left.add(staff);
+        left.add(new JScrollPane(staff));
         JPanel structure = new JPanel(new GridLayout(0, 1, 0, 8));
         structure.setOpaque(false);
         for (Faculty f : university.faculties) {
@@ -71,13 +99,21 @@ public class UniversityApp {
             }
             structure.add(new JLabel(" "));
         }
-        left.add(structure, BorderLayout.SOUTH);
+        JScrollPane departments = new JScrollPane(structure);
+        departments.setPreferredSize(new Dimension(265, 300));
+        departments.getViewport().setBackground(pale);
+        departments.setBorder(null);
+        left.add(departments, BorderLayout.SOUTH);
         return left;
     }
 
     private JPanel details() {
         JPanel right = panel(Color.WHITE, 20, 28);
-        right.add(profile, BorderLayout.NORTH);
+        JScrollPane info = new JScrollPane(profile);
+        info.setBorder(null);
+        info.setPreferredSize(new Dimension(650, 114));
+        info.getViewport().setBackground(Color.WHITE);
+        right.add(info, BorderLayout.NORTH);
         university.projects.forEach(p -> project.addItem(p.name));
         university.courses.forEach(c -> course.addItem(c.id + "  " + c.name));
         JPanel blocks = new JPanel(new GridLayout(2, 1, 0, 16));
@@ -95,7 +131,10 @@ public class UniversityApp {
                 BorderFactory.createMatteBorder(1, 0, 0, 0, new Color(209, 222, 231)),
                 new EmptyBorder(15, 0, 0, 0)));
         box.add(label(title, 18, TEAL, true), BorderLayout.NORTH);
-        box.add(summary);
+        JScrollPane scroller = new JScrollPane(summary);
+        scroller.getViewport().setBackground(Color.WHITE);
+        scroller.setBorder(null);
+        box.add(scroller);
         JPanel row = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
         row.setOpaque(false);
         for (JComponent input : inputs) {

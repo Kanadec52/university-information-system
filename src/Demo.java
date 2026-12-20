@@ -30,8 +30,8 @@ public class Demo {
 
         Project campus = new Project("Цифровой кампус", LocalDate.of(2026, 2, 1), LocalDate.of(2026, 12, 31));
         Project atlas = new Project("Атлас данных", LocalDate.of(2026, 9, 1), LocalDate.of(2027, 5, 31));
-        u.projects.add(campus);
-        u.projects.add(atlas);
+        u.addProject(campus);
+        u.addProject(atlas);
         u.recordHours(anna, campus, 32);
         u.recordHours(oleg, atlas, 24);
         u.recordHours(vera, atlas, 56);

@@ -11,7 +11,7 @@ public class ResearchAssociate extends Employee {
         if (field.isBlank() || institutes.isEmpty())
             throw new IllegalArgumentException("Укажите область исследований и хотя бы одну кафедру");
         this.fieldOfStudy = field;
-        this.institutes = List.copyOf(institutes);
+        this.institutes = new ArrayList<>(List.copyOf(institutes));
     }
 
     public void setHours(Project project, int hours) {
@@ -21,7 +21,7 @@ public class ResearchAssociate extends Employee {
         work.add(entry);
     }
 
-    public int totalHours() {
-        return work.stream().mapToInt(item -> item.hours).sum();
+    public long totalHours() {
+        return work.stream().mapToLong(item -> item.hours).sum();
     }
 }
