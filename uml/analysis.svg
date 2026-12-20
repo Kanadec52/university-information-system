@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="730" viewBox="0 0 1160 730" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="812" viewBox="0 0 1160 812" role="img" aria-labelledby="title">
   <title id="title">Текстовый анализ. Университетская информационная система</title>
   <style>
     text {font: 20px 'Segoe UI',Arial,sans-serif;fill:#20354b}
@@ -8,7 +8,7 @@
     .note {font-size:17px;fill:#47596a}
     .sub {font-weight:bold;font-size:23px}
   </style>
-  <rect width="1160" height="730" fill="white"/>
+  <rect width="1160" height="812" fill="white"/>
   <text x="42" y="58" class="title">Университетская информационная система</text>
   <text x="42" y="103" class="class">Классы</text>
   <text x="172" y="103" class="field">Атрибуты</text>
@@ -26,5 +26,7 @@
   <text x="42" y="551" class="sub">От описания к прецедентам</text>
   <text x="42" y="593">Декан просматривает структуру университета (UC1) и нагрузку сотрудника (UC2).</text>
   <text x="42" y="628">Он записывает часы участия в проекте (UC3) и назначает курс преподавателю (UC4).</text>
-  <text x="42" y="685" class="note">Часы проекта относятся к паре «сотрудник — проект». Недельная нагрузка определяется курсами.</text>
+  <text x="42" y="663">Декан создаёт проекты и курсы (UC5–UC6). Отдел кадров регистрирует сотрудников (UC7),</text>
+  <text x="42" y="698">создаёт факультеты и кафедры (UC8–UC9), назначает деканов (UC10) и ведёт прикрепления (UC11).</text>
+  <text x="42" y="763" class="note">Часы проекта относятся к паре «сотрудник — проект». Недельная нагрузка определяется курсами.</text>
 </svg>
